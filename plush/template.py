@@ -9,8 +9,8 @@ class Template:
     jinja_env = SandboxedEnvironment()
 
     @cache
-    def get_tempalte(self, template: str) -> jinjaTemplate:
+    def get_template(self, template: str) -> jinjaTemplate:
         return self.jinja_env.from_string(template)
 
     def render(self, template_name: str, *args: Any, **kwargs: Any) -> str:
-        return self.get_tempalte(template_name).render(*args, **kwargs)
+        return self.get_template(template_name).render(*args, **kwargs)

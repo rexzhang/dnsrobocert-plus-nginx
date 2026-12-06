@@ -27,7 +27,7 @@ class NginxGenerator:
     def __init__(self, config_nginx_toml: Path, nginx_conf_dir: Path):
         self.CONFIG_NGINX_TOML = config_nginx_toml
         self.NGINX_CONF_DIR = get_file_path(nginx_conf_dir)
-        self.prepair_conf_file_path(self.NGINX_CONF_DIR)
+        self.prepare_conf_file_path(self.NGINX_CONF_DIR)
 
         self.NGINX_HTTP_DEFAULT_CONF = self.NGINX_CONF_DIR.joinpath(
             NGINX_HTTP_DEFAULT_CONF
@@ -59,7 +59,7 @@ class NginxGenerator:
         if self.config.http_upstream:
             logger.info(f"Generate {self.NGINX_HTTP_UPSTREAM_DIR}/*.conf ...")
 
-            self.prepair_conf_file_path(path=self.NGINX_HTTP_UPSTREAM_DIR)
+            self.prepare_conf_file_path(path=self.NGINX_HTTP_UPSTREAM_DIR)
             for http_upstream in self.config.http_upstream:
                 GenerateOneUpstreamConf(
                     upstream=http_upstream,
@@ -70,7 +70,7 @@ class NginxGenerator:
         if self.config.http_server:
             logger.info(f"Generate {self.NGINX_HTTP_SERVER_DIR}/*.conf ...")
 
-            self.prepair_conf_file_path(path=self.NGINX_HTTP_SERVER_DIR)
+            self.prepare_conf_file_path(path=self.NGINX_HTTP_SERVER_DIR)
             for http_server in self.config.http_server:
                 GenerateOneHttpServerConf(
                     server=http_server,
@@ -82,18 +82,18 @@ class NginxGenerator:
         if self.config.stream_upstream:
             logger.info(f"Generate {self.NGINX_STREAM_UPSTREAM_DIR}/*.conf ...")
 
-            self.prepair_conf_file_path(path=self.NGINX_STREAM_UPSTREAM_DIR)
+            self.prepare_conf_file_path(path=self.NGINX_STREAM_UPSTREAM_DIR)
             for stream_upstream in self.config.stream_upstream:
                 GenerateOneUpstreamConf(
                     upstream=stream_upstream,
                     base_path=self.NGINX_STREAM_UPSTREAM_DIR,
                 ).generate()
 
-        # parser/generate stram_server.d/*.conf
+        # parser/generate stream_server.d/*.conf
         if self.config.stream_server:
             logger.info(f"Generate {self.NGINX_STREAM_SERVER_DIR}/*.conf ...")
 
-            self.prepair_conf_file_path(path=self.NGINX_STREAM_SERVER_DIR)
+            self.prepare_conf_file_path(path=self.NGINX_STREAM_SERVER_DIR)
             for stream_server in self.config.stream_server:
                 GenerateOneStreamServerConf(
                     server=stream_server,
@@ -105,7 +105,7 @@ class NginxGenerator:
         if self.config.mail_server:
             logger.info(f"Generate {self.NGINX_MAIL_SERVER_DIR}/*.conf ...")
 
-            self.prepair_conf_file_path(path=self.NGINX_MAIL_SERVER_DIR)
+            self.prepare_conf_file_path(path=self.NGINX_MAIL_SERVER_DIR)
             for mail_server in self.config.mail_server:
                 GenerateOneMailServerConf(
                     server=mail_server,
@@ -113,12 +113,12 @@ class NginxGenerator:
                     base_path=self.NGINX_MAIL_SERVER_DIR,
                 ).generate()
 
-    def prepair_conf_file_path(self, path: Path) -> None:
+    def prepare_conf_file_path(self, path: Path) -> None:
         if not path.exists():
             path.mkdir(parents=True)
 
         if not path.is_dir():
-            raise
+            raise NotADirectoryError(f"not a directory: {path}")
 
         for file_path in path.iterdir():
             if not file_path.is_file() or file_path.suffix != ".conf":

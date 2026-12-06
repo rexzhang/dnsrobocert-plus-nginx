@@ -8,7 +8,7 @@ logger = getLogger(__name__)
 
 
 class DeployStage(StrEnum):
-    UNKNOW = auto()
+    UNKNOWN = auto()
 
     LOCAL = auto()
     DEV = auto()

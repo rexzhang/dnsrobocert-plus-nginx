@@ -1,7 +1,7 @@
 from logging import getLogger
 
 from ..config import HttpServer
-from ..tempalte import Template
+from ..template import Template
 from .common import GenerateOneServerConfAbc
 
 logger = getLogger("plush.nginx")
@@ -165,7 +165,9 @@ class GenerateOneHttpServerConf(GenerateOneServerConfAbc):
                 listen_ssl = f"listen {self.server.listen_ssl} ssl;"
 
             case _:
-                raise
+                raise ValueError(
+                    f"unsupported listen flags: {self.server.listen_http2}, {self.server.listen_ipv6}"
+                )
 
         if self.server.hsts:
             block_hsts = Template().render(

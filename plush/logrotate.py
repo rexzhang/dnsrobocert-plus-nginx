@@ -1,7 +1,7 @@
 from logging import getLogger
 
 from .deploy_stage import EV, get_file_path
-from .tempalte import Template
+from .template import Template
 
 logger = getLogger(__name__)
 logrotate_conf_template = """

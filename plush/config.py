@@ -27,7 +27,7 @@ class SSLCert:
 
 
 @dataclass
-class HttpDeafult:
+class HttpDefault:
     http_default_listen: list[int] = field(
         default_factory=lambda: [NGINX_HTTP_DEFAULT_LISTEN]
     )
@@ -120,7 +120,7 @@ class MailServer(ServerAbc):
 class Config(TOMLWizard):
     ssl_cert: SSLCert = Alias(load=["ssl_cert", "common", "default"])
 
-    http_default: HttpDeafult = field(default_factory=HttpDeafult)
+    http_default: HttpDefault = field(default_factory=HttpDefault)
     http_upstream: list[Upstream] = field(default_factory=list)
     http_server: list[HttpServer] = Alias(
         load=["http_server", "http_d"], default_factory=list

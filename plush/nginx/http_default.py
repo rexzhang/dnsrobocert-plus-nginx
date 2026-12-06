@@ -1,7 +1,7 @@
 from pathlib import Path
 
-from ..config import HttpDeafult
-from ..tempalte import Template
+from ..config import HttpDefault
+from ..template import Template
 from .common import GenerateOneConfAbc
 
 http_default_listen = [80, 443]
@@ -57,7 +57,7 @@ class GenerateHttpDefaultConf(GenerateOneConfAbc):
 
     def __init__(
         self,
-        http_default: HttpDeafult,
+        http_default: HttpDefault,
         full_path: Path,
     ):
         self._init_common(enable=True, name=full_path.name, base_path=full_path)

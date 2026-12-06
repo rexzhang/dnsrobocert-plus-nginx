@@ -1,10 +1,10 @@
 from pathlib import Path
 
 from ..config import Upstream
-from ..tempalte import Template
+from ..template import Template
 from .common import GenerateOneConfAbc
 
-upstream_conf_tempalte = """upstream {{ upstream_name }} {
+upstream_conf_template = """upstream {{ upstream_name }} {
     {{ upstream_content }}
 }"""
 
@@ -27,7 +27,7 @@ class GenerateOneUpstreamConf(GenerateOneConfAbc):
 
     def _generate_conf_content(self) -> str:
         return Template().render(
-            upstream_conf_tempalte,
+            upstream_conf_template,
             {
                 "upstream_name": self.upstream.name,
                 "upstream_content": self.upstream.content,

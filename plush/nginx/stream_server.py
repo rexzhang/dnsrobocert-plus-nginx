@@ -1,5 +1,5 @@
 from ..config import StreamServer
-from ..tempalte import Template
+from ..template import Template
 from .common import GenerateOneServerConfAbc
 
 stream_conf_template_main_no_ssl = """

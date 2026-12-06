@@ -3,7 +3,7 @@ from logging import getLogger
 from pathlib import Path
 
 from ..config import HttpServer, MailServer, ServerAbc, SSLCert, StreamServer
-from ..tempalte import Template
+from ..template import Template
 
 logger = getLogger("plush.nginx")
 
@@ -57,7 +57,7 @@ class GenerateOneConfAbc:
                 case builtins.int:
                     result += f"    set ${k} {v};\n"
                 case _:
-                    raise
+                    raise TypeError(f"unsupported value type: {type(v).__name__}")
         return result
 
     def generate(self) -> None:

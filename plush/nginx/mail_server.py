@@ -1,6 +1,6 @@
 from ..config import MailServer
 from ..constants import NginxMailServerType
-from ..tempalte import Template
+from ..template import Template
 from .common import GenerateOneServerConfAbc
 
 mail_conf_template_ssl = """
