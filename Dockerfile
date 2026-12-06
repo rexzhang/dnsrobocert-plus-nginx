@@ -56,4 +56,4 @@ VOLUME /data
 VOLUME /logs
 
 WORKDIR /app
-CMD /app/entrypoint.sh
+CMD ["/app/entrypoint.sh"]

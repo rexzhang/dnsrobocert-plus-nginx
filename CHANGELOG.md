@@ -12,6 +12,9 @@
   - remove dead expression in GenerateOneConfAbc.label
 - build:
   - migrate fabfile.py to standalone deploy.py
+  - use JSON form for Dockerfile CMD to clear JSONArgsRecommended warning
+- ci:
+  - bump GitHub Actions to node24-native majors
 - depends:
   - add requirements.d/deploy.txt and drop fabric from dev.txt
 
