@@ -1,0 +1,2 @@
+-r deploy.txt
+-r mypy.txt

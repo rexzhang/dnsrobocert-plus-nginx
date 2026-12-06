@@ -10,11 +10,14 @@
   - skip ssl block when ssl cert domain is empty
 - refactor:
   - remove dead expression in GenerateOneConfAbc.label
+  - fix misspelled module and symbol names (tempalte/HttpDeafult/prepair/UNKNOW)
+  - raise explicit exceptions instead of bare raise
 - build:
   - migrate fabfile.py to standalone deploy.py
   - use JSON form for Dockerfile CMD to clear JSONArgsRecommended warning
 - ci:
   - bump GitHub Actions to node24-native majors
+  - add push and PR CI with lint and type-check jobs
 - depends:
   - add requirements.d/deploy.txt and drop fabric from dev.txt
 

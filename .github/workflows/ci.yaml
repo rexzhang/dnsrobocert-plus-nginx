@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        # https://github.com/actions/checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        # https://github.com/actions/setup-python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.15"
+
+      - name: Install pre-commit
+        run: pip install "pre-commit~=4.7"
+
+      - name: Run pre-commit
+        run: pre-commit run --all-files
+
+  type-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        # https://github.com/actions/checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        # https://github.com/actions/setup-python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.15"
+
+      - name: Install dependencies
+        run: pip install -r requirements.d/test.txt
+
+      - name: Run mypy
+        run: mypy
