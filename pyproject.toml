@@ -4,22 +4,11 @@ profile = "black"
 [tool.mypy]
 strict = true
 warn_unreachable = true
-files = ["plush", "fabfile.py"]
+files = ["plush", "deploy.py"]
 # 对 calls 进入「源码含未注解函数的已类型化包」时豁免 no-untyped-call
-untyped_calls_exclude = ["dataclass_wizard", "fabric"]
+untyped_calls_exclude = ["dataclass_wizard"]
 
 # site-packages 缺 stubs 且源码无注解的老库: 按 Any 处理, 保持首方模块严格
 [[tool.mypy.overrides]]
 module = ["daemon", "daemon.*", "lockfile", "lockfile.*"]
 ignore_missing_imports = true
-
-# fabric 源码有注解但无 py.typed: 分析源码取真实类型;
-# fabfile 依赖其未注解的 task 装饰器与隐式 re-export
-[[tool.mypy.overrides]]
-module = ["fabric", "fabric.*"]
-follow_untyped_imports = true
-no_implicit_reexport = false
-
-[[tool.mypy.overrides]]
-module = ["fabfile"]
-disallow_untyped_decorators = false
