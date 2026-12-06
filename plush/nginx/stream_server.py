@@ -1,10 +1,7 @@
-from logging import getLogger
-
 from ..config import StreamServer
 from ..tempalte import Template
 from .common import GenerateOneServerConfAbc
 
-logger = getLogger(__name__)
 stream_conf_template_main_no_ssl = """
 server {
     # {{ comment }}
@@ -58,9 +55,6 @@ class GenerateOneStreamServerConf(GenerateOneServerConfAbc):
 
         if isinstance(self.server.listen_ssl, int):
             block_ssl_str = self.generate_block_ssl()
-            if block_ssl_str is None:
-                logger.error(f"{self.label} miss [ssl_cert_domain]")
-                return ""
 
             template = Template()
             result += template.render(

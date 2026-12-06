@@ -10,6 +10,8 @@ from collections.abc import Callable
 from logging import getLogger
 from os import kill
 from pathlib import Path
+from types import FrameType
+from typing import Any
 
 from daemon import DaemonContext
 from daemon.pidfile import TimeoutPIDLockFile
@@ -24,15 +26,15 @@ class DaemonRunner:
     def __init__(
         self,
         pid_file: Path | str,
-        func_daemon: Callable,
-        func_cleanup: Callable | None = None,
+        func_daemon: Callable[..., Any],
+        func_cleanup: Callable[[], Any] | None = None,
     ) -> None:
         self.pid_file = get_file_path(pid_file)
         self.pid_lock = TimeoutPIDLockFile(self.pid_file)
         self.func_daemon = func_daemon
         self.func_cleanup = func_cleanup
 
-    def _cleanup(self, signum, frame):
+    def _cleanup(self, signum: int, frame: FrameType | None) -> None:
         logger.debug(f"DaemonRunner._cleanup({signum}, {frame})")
 
         if self.func_cleanup:
@@ -41,7 +43,7 @@ class DaemonRunner:
         logger.info(f"Daemon(pid:{self.pid_lock.read_pid()}) cleanup finished")
         exit(0)
 
-    def start(self, **kwargs):
+    def start(self, **kwargs: Any) -> None:
         try:
             with DaemonContext(
                 detach_process=True,
@@ -66,7 +68,7 @@ class DaemonRunner:
 
         return
 
-    def stop(self):
+    def stop(self) -> None:
         pid = self.pid_lock.read_pid()
         if pid is None:
             logger.warning("Cannot get daemon pid")

@@ -2,6 +2,12 @@
 
 ## Next
 
+- chore: add strict mypy config and fix type errors
+- fix: generate mail confs when only mail servers configured
+- fix: isolate _values per instance in nginx conf generators
+- fix: skip ssl block when ssl cert domain is empty
+- refactor: remove dead expression in GenerateOneConfAbc.label
+
 ## 4.3.0 - 20261120
 
 - chore: change cron:update to every day

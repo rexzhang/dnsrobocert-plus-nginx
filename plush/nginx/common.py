@@ -16,20 +16,22 @@ class GenerateOneConfAbc:
     enable: bool = True
 
     # 内部数据
-    _values: dict = dict()
+    _values: dict[str, str | int]
 
     # 输出信息
     file_name: str
     base_path: Path
     full_path: Path
 
-    def __init__(self):
+    def __init__(self) -> None:
         raise NotImplementedError
 
-    def _init_common(self, name: str, enable: bool, base_path: Path):
+    def _init_common(self, name: str, enable: bool, base_path: Path) -> None:
         self.name = name
 
         self.enable = enable
+
+        self._values = dict()
 
         self.file_name = f"{name}.conf"
         self.base_path = base_path
@@ -41,10 +43,9 @@ class GenerateOneConfAbc:
 
     @property
     def label(self) -> str:
-        f"{self.type}:[{self.label}]"
         raise NotImplementedError
 
-    def update_value(self, k, v):
+    def update_value(self, k: str, v: str | int) -> None:
         self._values[k] = v
 
     def generate_values_list_str(self) -> str:
@@ -59,14 +60,14 @@ class GenerateOneConfAbc:
                     raise
         return result
 
-    def generate(self):
+    def generate(self) -> None:
         self.content = self._generate_conf_content()
         self._generate_conf_file()
 
     def _generate_conf_content(self) -> str:
         raise NotImplementedError
 
-    def _generate_conf_file(self):
+    def _generate_conf_file(self) -> None:
         message_base = f" {self.label} >> {self.file_name}"
 
         if not self.enable:
@@ -101,7 +102,7 @@ class GenerateOneServerConfAbc(GenerateOneConfAbc):
         server: HttpServer | StreamServer | MailServer,
         ssl_cert: SSLCert,
         base_path: Path,
-    ):
+    ) -> None:
         self._init_common(name=server.name, enable=server.enable, base_path=base_path)
 
         self.server = server
@@ -116,8 +117,7 @@ class GenerateOneServerConfAbc(GenerateOneConfAbc):
         else:
             ssl_cert_domain = self.server.ssl_cert_domain
 
-        if ssl_cert_domain is None:
-            # default is None
+        if not ssl_cert_domain:
             return ""
 
         return Template().render(

@@ -2,6 +2,7 @@ import tomllib
 from dataclasses import KW_ONLY, dataclass, field
 from logging import getLogger
 from pathlib import Path
+from typing import cast
 
 from dataclass_wizard import Alias
 from dataclass_wizard.mixins.toml import TOMLWizard
@@ -135,7 +136,7 @@ class Config(TOMLWizard):
 
 def get_config_from_file(file: str | Path) -> Config:
     try:
-        config: Config = Config.from_toml_file(file=file)  # type: ignore
+        config = cast(Config, Config.from_toml_file(file=file))
 
     except FileNotFoundError as e:
         logger.critical(f"Open file {file} failed, {e}")

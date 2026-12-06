@@ -41,7 +41,7 @@ logrotate_conf_template = """
 """
 
 
-def generate_logrotate_conf():
+def generate_logrotate_conf() -> None:
     filename = get_file_path(EV.LOGROTATE_CONF)
     conf_content = Template().render(logrotate_conf_template, EV=EV)
 

@@ -9,7 +9,7 @@ logger = getLogger(__name__)
 _CRON_COMMENT_TAG = "PLUSH"
 
 
-def update_crontab_file():
+def update_crontab_file() -> None:
     filename = get_file_path(EV.CRONTAB_FILE).as_posix()
 
     cron = CronTab()

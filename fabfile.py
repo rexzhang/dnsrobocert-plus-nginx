@@ -1,6 +1,6 @@
 import os
-from dataclasses import asdict, dataclass
-from typing import Any, overload
+from dataclasses import MISSING, asdict, dataclass
+from typing import Any, cast, overload
 
 from dotenv import dotenv_values
 from fabric import Connection, task
@@ -10,8 +10,6 @@ _DOCKER_PULL = "docker pull --platform=linux/amd64"
 _DOCKER_BUILD = "docker buildx build --platform=linux/amd64 --build-arg BUILD_ENV=rex"  # TODO: t-string
 _DOCKER_RUN = "docker run --platform=linux/amd64"
 _c = Context()
-
-_MISSING = sentinel("_MISSING")
 
 
 class EnvValue:
@@ -28,18 +26,18 @@ class EnvValue:
     @overload
     def get(self, k: str, default: str) -> str: ...
 
-    def get(self, k: str, default: Any = _MISSING) -> str | None:
+    def get(self, k: str, default: Any = MISSING) -> str | None:
         value = self.data.get(k)
         if value is not None:
             return value
 
-        if default is _MISSING:
+        if default is MISSING:
             return None
 
         if default is None:
             raise ValueError(f"The default value for key '{k}' cannot be None.")
 
-        return default
+        return cast(str, default)
 
     def __repr__(self) -> str:
         import json
@@ -47,24 +45,24 @@ class EnvValue:
         return json.dumps(self.data, indent=2)
 
 
-def say_it(message: str):
+def say_it(message: str) -> None:
     print(message)
     _c.run(f"say {message}")
 
 
 @task
-def env_prd(c):
+def env_prd(c: Context) -> None:
     DV.switch_to_prd()
 
 
 @task
-def docker_pull_base_image(c):
+def docker_pull_base_image(c: Context) -> None:
     c.run(f"{_DOCKER_PULL} {DV.DOCKER_BASE_IMAGE_TAG}")
     print("pull docker base image finished.")
 
 
 @task
-def docker_push_image(c):
+def docker_push_image(c: Context) -> None:
     print("push docker image to register...")
 
     c.run(f"docker push {DV.DOCKER_IMAGE_FULL_NAME}")
@@ -72,19 +70,19 @@ def docker_push_image(c):
 
 
 @task
-def docker_pull_image(c):
+def docker_pull_image(c: Context) -> None:
     c.run(f"{_DOCKER_PULL} {DV.DOCKER_IMAGE_FULL_NAME}")
     say_it("pull image finished.")
 
 
 @task
-def build(c):
+def build(c: Context) -> None:
     docker_pull_base_image(c)
     docker_build(c)
 
 
 @task
-def docker_send_image(c):
+def docker_send_image(c: Context) -> None:
     print("send docker image to deploy server...")
     c.run(
         f'docker save {DV.DOCKER_IMAGE_FULL_NAME} | zstd -19 -c | ssh {DV.DEPLOY_SSH_USER}@{DV.DEPLOY_SSH_HOST} -p {DV.DEPLOY_SSH_PORT} "zstd -d -c | docker load"'
@@ -92,7 +90,7 @@ def docker_send_image(c):
     say_it("send image finished")
 
 
-def _recreate_container(c, container_name: str, docker_run_cmd: str):
+def _recreate_container(c: Context, container_name: str, docker_run_cmd: str) -> None:
     c.run(f"docker container stop {container_name}", warn=True)
     c.run(f"docker container rm {container_name}", warn=True)
     c.run(f"cd {DV.DEPLOY_WORK_PATH} && {docker_run_cmd}")
@@ -100,13 +98,13 @@ def _recreate_container(c, container_name: str, docker_run_cmd: str):
     say_it(f"deploy {container_name} finished")
 
 
-def run_restart_script(c):
+def run_restart_script(c: Context) -> None:
     c.run(f"cd {DV.DEPLOY_WORK_PATH} && ./UpdateContainer.sh")
 
 
 @dataclass
 class DeployValue:
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)
 
         self._env_value = EnvValue()
@@ -169,10 +167,10 @@ class DeployValue:
     CONTAINER_GID = 1000
     CONTAINER_UID = 1000
 
-    def asdict(self) -> dict:
+    def asdict(self) -> dict[str, Any]:
         return asdict(self)
 
-    def switch_to_prd(self):
+    def switch_to_prd(self) -> None:
         self.DEPLOY_STAGE = "prd"
 
 
@@ -180,7 +178,7 @@ DV = DeployValue()
 
 
 @task()
-def docker_build(c):
+def docker_build(c: Context) -> None:
     print("build docker image...")
     c.run(f"{_DOCKER_BUILD} -t {DV.DOCKER_IMAGE_FULL_NAME} .")
 
@@ -188,7 +186,7 @@ def docker_build(c):
 
 
 @task
-def deploy(c):
+def deploy(c: Context) -> None:
     docker_push_image(c)
 
     conn = Connection(

@@ -1,5 +1,6 @@
 from logging import getLogger
 from pathlib import Path
+from typing import Any
 
 from ..config import Config, get_config_from_file
 from ..constants import (
@@ -43,7 +44,7 @@ class NginxGenerator:
         )
         self.NGINX_MAIL_SERVER_DIR = self.NGINX_CONF_DIR.joinpath(NGINX_MAIL_SERVER_DIR)
 
-    def __call__(self, *args, **kwargs):
+    def __call__(self, *args: Any, **kwargs: Any) -> None:
         # parse nginx.toml
         self.config = get_config_from_file(self.CONFIG_NGINX_TOML)
 
@@ -101,7 +102,7 @@ class NginxGenerator:
                 ).generate()
 
         # parser/generate mail_server.d/*.conf
-        if self.config.stream_server:
+        if self.config.mail_server:
             logger.info(f"Generate {self.NGINX_MAIL_SERVER_DIR}/*.conf ...")
 
             self.prepair_conf_file_path(path=self.NGINX_MAIL_SERVER_DIR)
@@ -112,7 +113,7 @@ class NginxGenerator:
                     base_path=self.NGINX_MAIL_SERVER_DIR,
                 ).generate()
 
-    def prepair_conf_file_path(self, path: Path):
+    def prepair_conf_file_path(self, path: Path) -> None:
         if not path.exists():
             path.mkdir(parents=True)
 

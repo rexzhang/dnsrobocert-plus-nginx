@@ -10,13 +10,14 @@ The main entry point. Invoke as `python_module_project' or
 import sys
 
 
-def main():
+def main() -> None:
     logging.basicConfig(level=logging.INFO)
 
     try:
         from .cli import main as cli_main
 
-        sys.exit(cli_main())
+        cli_main()
+        sys.exit(0)
     except KeyboardInterrupt:
         sys.exit(1)
 

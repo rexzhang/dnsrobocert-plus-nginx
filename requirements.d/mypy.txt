@@ -1,0 +1,4 @@
+-r dev.txt
+
+mypy~=2.4
+types-python-crontab~=3.4.0

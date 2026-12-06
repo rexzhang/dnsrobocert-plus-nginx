@@ -1,4 +1,5 @@
 from functools import cache
+from typing import Any
 
 from jinja2.environment import Template as jinjaTemplate
 from jinja2.sandbox import SandboxedEnvironment
@@ -11,5 +12,5 @@ class Template:
     def get_tempalte(self, template: str) -> jinjaTemplate:
         return self.jinja_env.from_string(template)
 
-    def render(self, template_name: str, *args, **kwargs) -> str:
+    def render(self, template_name: str, *args: Any, **kwargs: Any) -> str:
         return self.get_tempalte(template_name).render(*args, **kwargs)

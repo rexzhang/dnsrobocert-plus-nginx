@@ -1,12 +1,7 @@
-from logging import getLogger
-
 from ..config import MailServer
 from ..constants import NginxMailServerType
 from ..tempalte import Template
 from .common import GenerateOneServerConfAbc
-
-logger = getLogger("plush.nginx")
-
 
 mail_conf_template_ssl = """
 server {
@@ -55,11 +50,6 @@ class GenerateOneMailServerConf(GenerateOneServerConfAbc):
                 template_name = mail_conf_template_ssl
             case NginxMailServerType.STARTTLS:
                 template_name = mail_conf_template_starttls
-            case _:
-                logger.error(
-                    f"{self.label}, type: {self.server.type} that is not supported"
-                )
-                return ""
 
         template = Template()
         return template.render(

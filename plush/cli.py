@@ -19,12 +19,12 @@ app.add_typer(worker_app, name="worker", help="Task Worker")
 
 
 @worker_app.command("start", help="Start Worker")
-def worker_start():
+def worker_start() -> None:
     ScheduleDaemon().start()
 
 
 @worker_app.command("stop", help="Stop Worker")
-def worker_stop():
+def worker_stop() -> None:
     ScheduleDaemon().stop()
 
 
@@ -33,7 +33,7 @@ def generate(
     config_nginx_toml: str = typer.Option(
         CONFIG_NGINX_TOML, help=f"[default:{CONFIG_NGINX_TOML}]"
     )
-):
+) -> None:
     # generate nginx *.conf
     NginxGenerator(
         config_nginx_toml=Path(config_nginx_toml), nginx_conf_dir=Path(NGINX_CONF_DIR)
@@ -47,10 +47,10 @@ def generate(
 
 
 @app.command(help="for crontab")
-def cron():
+def cron() -> None:
     task_nginx_reload()
 
 
-def main():
+def main() -> None:
     typer.echo(f"Plush v{__version__}")
     app()
