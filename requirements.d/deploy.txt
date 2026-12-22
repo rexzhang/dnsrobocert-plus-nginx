@@ -1,2 +1,2 @@
-asyncssh~=2.24
+asyncssh~=2.25
 dataclass-click~=1.0.4
